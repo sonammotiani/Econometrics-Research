@@ -1,0 +1,1028 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* Environment setup only: stands in for the Z:/Citrix/Downloads/SAS/EC*.dat
+5             Statistics Canada files, which are not in the repository. Each fileref is
+6             filled with a few fixed-width mock records; the data steps below are the
+7             repository's own, unchanged. */
+8          libname Sonam (work);
+NOTE: Libref SONAM was successfully assigned as follows:
+      Levels:           1
+      Engine(1):        PARQUET
+      Physical Name(1): /tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b
+9
+10         %macro mockfiles;
+11           %do yr = 1996 %to 2010;
+12             filename ec&yr.pr temp;
+13             filename ec&yr.cf temp;
+14             data _null_;
+15               length rec $ 600;
+16               file ec&yr.pr;
+17               do i = 1 to 5;
+18                 rec = put(&yr,4.) || put(i,z3.) || put(&yr,4.) || repeat('1', 590);
+19                 put rec;
+20               end;
+21             run;
+22             data _null_;
+23               length rec $ 60;
+24               file ec&yr.cf;
+25               do i = 1 to 5;
+26                 rec = put(&yr,4.) || put(i,z3.) || put(&yr,4.) || repeat('1', 44);
+27                 put rec;
+28               end;
+29             run;
+30           %end;
+31         %mend;
+32         %mockfiles;
+NOTE: Writing to fileref ec1996pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1996PR_8875ee7cf3184533a49185ee9b39a137.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec1996cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1996CF_b871d7a4397c40a8989d8421c269a5a4.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec1997pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1997PR_a67296574a17409eba50a764714a9909.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec1997cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1997CF_959c92bf3b2342ba800136c74972190d.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec1998pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1998PR_8b1e2e943d3b43e38cca03c3cb84e562.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec1998cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1998CF_6040be242bae49439a45ecd565f11aa6.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec1999pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1999PR_d68cdf986fbe43feb866ca6cbddc753c.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec1999cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1999CF_a2eb68299d664828ae1a4eb667b4816c.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2000pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2000PR_5dc7fde66c224fd2a1765e609c2af095.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2000cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2000CF_d06ab7fe87424aad8b5783a0b70f2c09.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2001pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2001PR_9895f9021302404e92f10dab35cf996b.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2001cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2001CF_f2eb360625a6416192c92a1f74cc2f05.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2002pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2002PR_d33de34ae7624639afad700a1425f8c6.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2002cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2002CF_efc533add25d44768d6386563de2950a.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2003pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2003PR_b4d0f2f0ec6c4a1880fa578b72152e29.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2003cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2003CF_9a0bb5d007c94416accc211f599f1b45.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2004pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2004PR_44a4f7a7039749849bcc8314fc82da54.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2004cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2004CF_e5dffe1e14ec4acc92f0a781c6efc7e9.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2005pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2005PR_d7cff05ced0148039277679120b42ddf.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2005cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2005CF_1591c8da981b4c71b109de9f59ca4372.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2006pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2006PR_e6cd510080a14b3493c3c49919951779.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2006cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2006CF_29c8c68a35e34ac99a72612c88c7f1bf.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2007pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2007PR_8f2e89b63d65495087a7352687396852.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2007cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2007CF_5fe0819395c948bf9347292fd67552c0.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2008pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2008PR_56910185c2a84e2e8ab78537b60f6b41.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2008cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2008CF_4249f69df0f4402f8f531d93a485fb92.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2009pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2009PR_3292cd4b26f045fc91eccf3539771ace.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2009cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2009CF_d73aa70c16824bb68387c0894c61129c.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2010pr (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2010PR_791c218d23fc4d04a0186e8d6387bd59.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Writing to fileref ec2010cf (/tmp/work/r_829733bd5ba94f5ab0556ad1aade353e/work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2010CF_58e676f5678546e19674bea538156a32.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         /* ---- from files/readingfile.sas, lines 79-525 ---- */
+35         data Sonam.ec1996pr;
+36             infile ec1996pr;
+37             input
+38         	@40 ECSEX99 $1.
+39         @41 MARST26 $2.
+40         @68 ML04V28 $2.
+41         @76 ML08V28 $2.
+42         @178 EARNG42 8.
+43         @50 PVREG25 $2.
+44         @386 HLEVEG18 $2.
+45         @37 ECAGE26 3.
+46         @23 ICSWT26 10.
+47         @1 YEAR99 4.
+48         @5 PUCPID26  7.
+49         @12 PUCHID25  7.
+50         @19 D31FAM26  2.
+51         @21 D31CF26  2.
+52
+53               ;
+54         run;
+NOTE: Reading from fileref ec1996pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1996PR_8875ee7cf3184533a49185ee9b39a137.tmp)
+
+NOTE: 5 records were read from the infile EC1996PR.
+NOTE: The data set SONAM.EC1996PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         data Sonam.ec1996cf;
+57             infile ec1996cf;
+58             input
+59         @33 AGYFM46 3.
+60         @1 YEAR99 4.
+61         @5 PUCHID25  7.
+62         @12 D31FAM26  2.
+63         @14 D31CF26  2.;
+64
+65         run;
+NOTE: Reading from fileref ec1996cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1996CF_b871d7a4397c40a8989d8421c269a5a4.tmp)
+
+NOTE: 5 records were read from the infile EC1996CF.
+NOTE: The data set SONAM.EC1996CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66
+67         data Sonam.ec1997pr;
+68             infile ec1997pr;
+69             input
+70         	@40 ECSEX99 $1.
+71         @41 MARST26 $2.
+72         @68 ML04V28 $2.
+73         @76 ML08V28 $2.
+74         @178 EARNG42 8.
+75         @50 PVREG25 $2.
+76         @386 HLEVEG18 $2.
+77         @37 ECAGE26 3.
+78         @23 ICSWT26 10.
+79         @1 YEAR99 4.
+80         @5 PUCPID26  7.
+81         @12 PUCHID25  7.
+82         @19 D31FAM26  2.
+83         @21 D31CF26  2.;
+84
+85         run;
+NOTE: Reading from fileref ec1997pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1997PR_a67296574a17409eba50a764714a9909.tmp)
+
+NOTE: 5 records were read from the infile EC1997PR.
+NOTE: The data set SONAM.EC1997PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+86         data Sonam.ec1997cf;
+87             infile ec1997cf;
+88             input
+89         @33 AGYFM46 3.
+90         @1 YEAR99 4.
+91         @5 PUCHID25  7.
+92         @12 D31FAM26  2.
+93         @14 D31CF26  2.
+94
+95               ;
+96         run;
+NOTE: Reading from fileref ec1997cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1997CF_959c92bf3b2342ba800136c74972190d.tmp)
+
+NOTE: 5 records were read from the infile EC1997CF.
+NOTE: The data set SONAM.EC1997CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+97
+98         data Sonam.ec1998pr;
+99         infile ec1998pr;
+100            input
+101        @40 ECSEX99 $1.
+102        @41 MARST26 $2.
+103        @68 ML04V28 $2.
+104        @76 ML08V28 $2.
+105        @179 EARNG42 8.
+106        @50 PVREG25 $2.
+107        @387 HLEVEG18 $2.
+108        @37 ECAGE26 3.
+109        @23 ICSWT26 10.
+110        @1 YEAR99 4.
+111        @5 PUCPID26  7.
+112        @12 PUCHID25  7.
+113        @19 D31FAM26  2.
+114        @21 D31CF26  2.;
+115
+116        run;
+NOTE: Reading from fileref ec1998pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1998PR_8b1e2e943d3b43e38cca03c3cb84e562.tmp)
+
+NOTE: 5 records were read from the infile EC1998PR.
+NOTE: The data set SONAM.EC1998PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117        data Sonam.ec1998cf;
+118            infile ec1998cf;
+119            input
+120        @33 AGYFM46 3.
+121        @1 YEAR99 4.
+122        @5 PUCHID25  7.
+123        @12 D31FAM26  2.
+124        @14 D31CF26  2.;
+125
+126        run;
+NOTE: Reading from fileref ec1998cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1998CF_6040be242bae49439a45ecd565f11aa6.tmp)
+
+NOTE: 5 records were read from the infile EC1998CF.
+NOTE: The data set SONAM.EC1998CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127        data Sonam.ec1999pr;
+128        infile ec1999pr;
+129            input
+130        	@40 ECSEX99 $1.
+131        @41 MARST26 $2.
+132        @66 ML04V28 $2.
+133        @74 ML08V28 $2.
+134        @174 EARNG42 8.
+135        @47 PVREG25 $2.
+136        @470 HLEVEG18 $2.
+137        @37 ECAGE26 3.
+138        @23 ICSWT26 10.
+139        @1 YEAR99 4.
+140        @5 PUCPID26  7.
+141        @12 PUCHID25  7.
+142        @19 D31FAM26  2.
+143        @21 D31CF26  2.;
+144
+145        run;
+NOTE: Reading from fileref ec1999pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1999PR_d68cdf986fbe43feb866ca6cbddc753c.tmp)
+
+NOTE: 5 records were read from the infile EC1999PR.
+NOTE: The data set SONAM.EC1999PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+146        data Sonam.ec1999cf;
+147        infile ec1999cf;
+148            input
+149        @33 AGYFM46 3.
+150        @1 YEAR99 4.
+151        @5 PUCHID25  7.
+152        @12 D31FAM26  2.
+153        @14 D31CF26  2.;
+154
+155        run;
+NOTE: Reading from fileref ec1999cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC1999CF_a2eb68299d664828ae1a4eb667b4816c.tmp)
+
+NOTE: 5 records were read from the infile EC1999CF.
+NOTE: The data set SONAM.EC1999CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+156        data Sonam.ec2000pr;
+157        infile ec2000pr;
+158            input
+159        	@40 ECSEX99 $1.
+160        @41 MARST26 $2.
+161        @66 ML04V28 $2.
+162        @74 ML08V28 $2.
+163        @174 EARNG42 8.
+164        @47 PVREG25 $2.
+165        @470 HLEVEG18 $2.
+166        @37 ECAGE26 3.
+167        @23 ICSWT26 10.
+168        @1 YEAR99 4.
+169        @5 PUCPID26  7.
+170        @12 PUCHID25  7.
+171        @19 D31FAM26  2.
+172        @21 D31CF26  2.;
+173
+174        run;
+NOTE: Reading from fileref ec2000pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2000PR_5dc7fde66c224fd2a1765e609c2af095.tmp)
+
+NOTE: 5 records were read from the infile EC2000PR.
+NOTE: The data set SONAM.EC2000PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+175        data Sonam.ec2000cf;
+176        infile ec2000cf;
+177            input
+178        @33 AGYFM46 3.
+179        @1 YEAR99 4.
+180        @5 PUCHID25  7.
+181        @12 D31FAM26  2.
+182        @14 D31CF26  2.;
+183
+184        run;
+NOTE: Reading from fileref ec2000cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2000CF_d06ab7fe87424aad8b5783a0b70f2c09.tmp)
+
+NOTE: 5 records were read from the infile EC2000CF.
+NOTE: The data set SONAM.EC2000CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+185        data Sonam.ec2001pr;
+186        infile ec2001pr;
+187            input
+188        	@36 ECSEX99 $1.
+189        @41 MARST26 $2.
+190        @66 ML04V28 $2.
+191        @74 ML08V28 $2.
+192        @230 EARNG42 8.
+193        @47 PVREG25 $2.
+194        @464 HLEVEG18 $2.
+195        @33 ECAGE26 3.
+196        @23 ICSWT26 10.
+197        @19 YEAR99 4.
+198        @1 PUCPID26  7.
+199        @8 PUCHID25  7.
+200        @15 D31FAM26  2.
+201        @17 D31CF26  2.;
+202
+203        run;
+NOTE: Reading from fileref ec2001pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2001PR_9895f9021302404e92f10dab35cf996b.tmp)
+
+NOTE: 5 records were read from the infile EC2001PR.
+NOTE: The data set SONAM.EC2001PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+204        data Sonam.ec2001cf;
+205        infile ec2001cf;
+206            input
+207        @34 AGYFM46 3.
+208        @8 YEAR99 4.
+209        @1 PUCHID25  7.
+210        @12 D31FAM26  2.
+211        @14 D31CF26  2.;
+212
+213        run;
+NOTE: Reading from fileref ec2001cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2001CF_f2eb360625a6416192c92a1f74cc2f05.tmp)
+
+NOTE: 5 records were read from the infile EC2001CF.
+NOTE: The data set SONAM.EC2001CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+214        data Sonam.ec2002pr;
+215        infile ec2002pr;
+216            input
+217        @36 ECSEX99 $1.
+218        @41 MARST26 $2.
+219        @68 ML04V28 $2.
+220        @76 ML08V28 $2.
+221        @232 EARNG42 8.
+222        @47 PVREG25 $2.
+223        @466 HLEVEG18 $2.
+224        @33 ECAGE26 3.
+225        @23 ICSWT26 10.
+226        @19 YEAR99 4.
+227        @1 PUCPID26  7.
+228        @8 PUCHID25  7.
+229        @15 D31FAM26  2.
+230        @17 D31CF26  2.;
+231
+232        run;
+NOTE: Reading from fileref ec2002pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2002PR_d33de34ae7624639afad700a1425f8c6.tmp)
+
+NOTE: 5 records were read from the infile EC2002PR.
+NOTE: The data set SONAM.EC2002PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+233        data Sonam.ec2002cf;
+234        infile ec2002cf;
+235            input
+236        	@34 AGYFM46 3.
+237        	@8 YEAR99 4.
+238        @1 PUCHID25  7.
+239        @12 D31FAM26  2.
+240        @14 D31CF26  2.;
+241
+242        run;
+NOTE: Reading from fileref ec2002cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2002CF_efc533add25d44768d6386563de2950a.tmp)
+
+NOTE: 5 records were read from the infile EC2002CF.
+NOTE: The data set SONAM.EC2002CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+243        data Sonam.ec2003pr;
+244        infile ec2003pr;
+245            input
+246        @36 ECSEX99 $1.
+247        @41 MARST26 $2.
+248        @68 ML04V28 $2.
+249        @76 ML08V28 $2.
+250        @232 EARNG42 8.
+251        @47 PVREG25 $2.
+252        @466 HLEVEG18 $2.
+253        @33 ECAGE26 3.
+254        @23 ICSWT26 10.
+255        @19 YEAR99 4.
+256        @1 PUCPID26  7.
+257        @8 PUCHID25  7.
+258        @15 D31FAM26  2.
+259        @17 D31CF26  2.;
+260
+261        run;
+NOTE: Reading from fileref ec2003pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2003PR_b4d0f2f0ec6c4a1880fa578b72152e29.tmp)
+
+NOTE: 5 records were read from the infile EC2003PR.
+NOTE: The data set SONAM.EC2003PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+262        data Sonam.ec2003cf;
+263        infile ec2003cf;
+264            input
+265        	@34 AGYFM46 3.
+266        	@8 YEAR99 4.
+267        @1 PUCHID25  7.
+268        @12 D31FAM26  2.
+269        @14 D31CF26  2.;
+270
+271        run;
+NOTE: Reading from fileref ec2003cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2003CF_9a0bb5d007c94416accc211f599f1b45.tmp)
+
+NOTE: 5 records were read from the infile EC2003CF.
+NOTE: The data set SONAM.EC2003CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+272        data Sonam.ec2004pr;
+273        infile ec2004pr;
+274            input
+275        @36 ECSEX99 $1.
+276        @41 MARST26 $2.
+277        @68 ML04V28 $2.
+278        @76 ML08V28 $2.
+279        @232 EARNG42 8.
+280        @47 PVREG25 $2.
+281        @466 HLEVEG18 $2.
+282        @33 ECAGE26 3.
+283        @23 ICSWT26 10.
+284        @19 YEAR99 4.
+285        @1 PUCPID26  7.
+286        @8 PUCHID25  7.
+287        @15 D31FAM26  2.
+288        @17 D31CF26  2.;
+289
+290        run;
+NOTE: Reading from fileref ec2004pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2004PR_44a4f7a7039749849bcc8314fc82da54.tmp)
+
+NOTE: 5 records were read from the infile EC2004PR.
+NOTE: The data set SONAM.EC2004PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+291        data Sonam.ec2004cf;
+292        infile ec2004cf;
+293            input
+294        	@34 AGYFM46 3.
+295        	@8 YEAR99 4.
+296        @1 PUCHID25  7.
+297        @12 D31FAM26  2.
+298        @14 D31CF26  2.;
+299
+300        run;
+NOTE: Reading from fileref ec2004cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2004CF_e5dffe1e14ec4acc92f0a781c6efc7e9.tmp)
+
+NOTE: 5 records were read from the infile EC2004CF.
+NOTE: The data set SONAM.EC2004CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+301        data Sonam.ec2005pr;
+302        infile ec2005pr;
+303            input
+304        @36 ECSEX99 $1.
+305        @41 MARST26 $2.
+306        @68 ML04V28 $2.
+307        @76 ML08V28 $2.
+308        @232 EARNG42 8.
+309        @47 PVREG25 $2.
+310        @466 HLEVEG18 $2.
+311        @33 ECAGE26 3.
+312        @23 ICSWT26 10.
+313        @19 YEAR99 4.
+314        @1 PUCPID26  7.
+315        @8 PUCHID25  7.
+316        @15 D31FAM26  2.
+317        @17 D31CF26  2.;
+318
+319        run;
+NOTE: Reading from fileref ec2005pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2005PR_d7cff05ced0148039277679120b42ddf.tmp)
+
+NOTE: 5 records were read from the infile EC2005PR.
+NOTE: The data set SONAM.EC2005PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+320        data Sonam.ec2005cf;
+321        infile ec2005cf;
+322            input
+323        	@34 AGYFM46 3.
+324        	@8 YEAR99 4.
+325        @1 PUCHID25  7.
+326        @12 D31FAM26  2.
+327        @14 D31CF26  2.;
+328
+329        run;
+NOTE: Reading from fileref ec2005cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2005CF_1591c8da981b4c71b109de9f59ca4372.tmp)
+
+NOTE: 5 records were read from the infile EC2005CF.
+NOTE: The data set SONAM.EC2005CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+330        data Sonam.ec2006pr;
+331        infile ec2006pr;
+332            input
+333        	@36 ECSEX99 $1.
+334        @41 MARST26 $2.
+335        @68 ML04V28 $2.
+336        @76 ML08V28 $2.
+337        @232 EARNG42 8.
+338        @47 PVREG25 $2.
+339        @474 HLEVEG18 $2.
+340        @33 ECAGE26 3.
+341        @23 ICSWT26 10.
+342        @19 YEAR99 4.
+343        @1 PUCPID26  7.
+344        @8 PUCHID25  7.
+345        @15 D31FAM26  2.
+346        @17 D31CF26  2.;
+347
+348        run;
+NOTE: Reading from fileref ec2006pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2006PR_e6cd510080a14b3493c3c49919951779.tmp)
+
+NOTE: 5 records were read from the infile EC2006PR.
+NOTE: The data set SONAM.EC2006PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+349        data Sonam.ec2006cf;
+350        infile ec2006cf;
+351            input
+352        	@34 AGYFM46 3.
+353        	@8 YEAR99 4.
+354        @1 PUCHID25  7.
+355        @12 D31FAM26  2.
+356        @14 D31CF26  2.;
+357
+358        run;
+NOTE: Reading from fileref ec2006cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2006CF_29c8c68a35e34ac99a72612c88c7f1bf.tmp)
+
+NOTE: 5 records were read from the infile EC2006CF.
+NOTE: The data set SONAM.EC2006CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+359        data Sonam.ec2007pr;
+360        infile ec2007pr;
+361            input
+362        	@36 ECSEX99 $1.
+363        @41 MARST26 $2.
+364        @95 ML04V28 $2.
+365        @103 ML08V28 $2.
+366        @269 EARNG42 8.
+367        @49 PVREG25 $2.
+368        @543 HLEVEG18 $2.
+369        @33 ECAGE26 3.
+370        @23 ICSWT26 10.
+371        @19 YEAR99 4.
+372        @1 PUCPID26  7.
+373        @8 PUCHID25  7.
+374        @15 D31FAM26  2.
+375        @17 D31CF26  2.;
+376
+377        run;
+NOTE: Reading from fileref ec2007pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2007PR_8f2e89b63d65495087a7352687396852.tmp)
+
+NOTE: 5 records were read from the infile EC2007PR.
+NOTE: The data set SONAM.EC2007PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+378        data Sonam.ec2007cf;
+379        infile ec2007cf;
+380            input
+381        @34 AGYFM46 3.
+382        @8 YEAR99 4.
+383        @1 PUCHID25  7.
+384        @12 D31FAM26  2.
+385        @14 D31CF26  2.;
+386
+387        run;
+NOTE: Reading from fileref ec2007cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2007CF_5fe0819395c948bf9347292fd67552c0.tmp)
+
+NOTE: 5 records were read from the infile EC2007CF.
+NOTE: The data set SONAM.EC2007CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+388        data Sonam.ec2008pr;
+389        infile ec2008pr;
+390            input
+391        @36 ECSEX99 $1.
+392        @41 MARST26 $2.
+393        @95 ML04V28 $2.
+394        @103 ML08V28 $2.
+395        @269 EARNG42 8.
+396        @49 PVREG25 $2.
+397        @559 HLEVEG18 $2.
+398        @33 ECAGE26 3.
+399        @23 ICSWT26 10.
+400        @19 YEAR99 4.
+401        @1 PUCPID26  7.
+402        @8 PUCHID25  7.
+403        @15 D31FAM26  2.
+404        @17 D31CF26  2.;
+405
+406        run;
+NOTE: Reading from fileref ec2008pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2008PR_56910185c2a84e2e8ab78537b60f6b41.tmp)
+
+NOTE: 5 records were read from the infile EC2008PR.
+NOTE: The data set SONAM.EC2008PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+407        data Sonam.ec2008cf;
+408        infile ec2008cf;
+409            input
+410        	@34 AGYFM46 3.
+411        	@8 YEAR99 4.
+412        @1 PUCHID25  7.
+413        @12 D31FAM26  2.
+414        @14 D31CF26  2.;
+415
+416        run;
+NOTE: Reading from fileref ec2008cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2008CF_4249f69df0f4402f8f531d93a485fb92.tmp)
+
+NOTE: 5 records were read from the infile EC2008CF.
+NOTE: The data set SONAM.EC2008CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+417        data Sonam.ec2009pr;
+418        infile ec2009pr;
+419            input
+420        @36 ECSEX99 $1.
+421        @41 MARST26 $2.
+422        @95 ML04V28 $2.
+423        @103 ML08V28 $2.
+424        @269 EARNG42 8.
+425        @49 PVREG25 $2.
+426        @559 HLEVEG18 $2.
+427        @33 ECAGE26 3.
+428        @23 ICSWT26 10.
+429        @19 YEAR99 4.
+430        @1 PUCPID26  7.
+431        @8 PUCHID25  7.
+432        @15 D31FAM26  2.
+433        @17 D31CF26  2.;
+434
+435        run;
+NOTE: Reading from fileref ec2009pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2009PR_3292cd4b26f045fc91eccf3539771ace.tmp)
+
+NOTE: 5 records were read from the infile EC2009PR.
+NOTE: The data set SONAM.EC2009PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+436        data Sonam.ec2009cf;
+437        infile ec2009cf;
+438            input
+439        	@34 AGYFM46 3.
+440        	@8 YEAR99 4.
+441        @1 PUCHID25  7.
+442        @12 D31FAM26  2.
+443        @14 D31CF26  2.;
+444
+445        run;
+NOTE: Reading from fileref ec2009cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2009CF_d73aa70c16824bb68387c0894c61129c.tmp)
+
+NOTE: 5 records were read from the infile EC2009CF.
+NOTE: The data set SONAM.EC2009CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+446        data Sonam.ec2010pr;
+447        infile ec2010pr;
+448            input
+449        @36 ECSEX99 $1.
+450        @41 MARST26 $2.
+451        @95 ML04V28 $2.
+452        @103 ML08V28 $2.
+453        @269 EARNG42 8.
+454        @49 PVREG25 $2.
+455        @559 HLEVEG18 $2.
+456        @33 ECAGE26 3.
+457        @23 ICSWT26 10.
+458        @19 YEAR99 4.
+459        @1 PUCPID26  7.
+460        @8 PUCHID25  7.
+461        @15 D31FAM26  2.
+462        @17 D31CF26  2.;
+463
+464        run;
+NOTE: Reading from fileref ec2010pr (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2010PR_791c218d23fc4d04a0186e8d6387bd59.tmp)
+
+NOTE: 5 records were read from the infile EC2010PR.
+NOTE: The data set SONAM.EC2010PR has 5 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+465        data Sonam.ec2010cf;
+466        infile ec2010cf;
+467            input
+468        	@34 AGYFM46 3.
+469        	@8 YEAR99 4.
+470        @1 PUCHID25  7.
+471        @12 D31FAM26  2.
+472        @14 D31CF26  2.;
+473
+474        run;
+NOTE: Reading from fileref ec2010cf (work/0a989196-523e-499f-b416-17128656ef0b/jenner_temp_EC2010CF_58e676f5678546e19674bea538156a32.tmp)
+
+NOTE: 5 records were read from the infile EC2010CF.
+NOTE: The data set SONAM.EC2010CF has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+475        data Sonam.combinedpr;
+476        set Sonam.ec1996pr Sonam.ec1997pr Sonam.ec1998pr Sonam.ec1999pr Sonam.ec2000pr Sonam.ec2001pr Sonam.ec2002pr Sonam.ec2003pr Sonam.ec2004pr Sonam.ec2005pr Sonam.ec2006pr Sonam.ec2007pr Sonam.ec2008pr Sonam.ec2009pr Sonam.ec2010pr;
+477        run;
+
+NOTE: There were 5 observations read from the data set SONAM.EC1996PR.
+NOTE: There were 5 observations read from the data set SONAM.EC1997PR.
+NOTE: There were 5 observations read from the data set SONAM.EC1998PR.
+NOTE: There were 5 observations read from the data set SONAM.EC1999PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2000PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2001PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2002PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2003PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2004PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2005PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2006PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2007PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2008PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2009PR.
+NOTE: There were 5 observations read from the data set SONAM.EC2010PR.
+NOTE: The data set SONAM.COMBINEDPR has 75 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+478
+479        data Sonam.combinedcf;
+480        set Sonam.ec1996cf Sonam.ec1997cf Sonam.ec1998cf Sonam.ec1999cf Sonam.ec2000cf Sonam.ec2001cf Sonam.ec2002cf Sonam.ec2003cf Sonam.ec2004cf Sonam.ec2005cf Sonam.ec2006cf Sonam.ec2007cf Sonam.ec2008cf Sonam.ec2009cf Sonam.ec2010cf;
+481        run;
+
+NOTE: There were 5 observations read from the data set SONAM.EC1996CF.
+NOTE: There were 5 observations read from the data set SONAM.EC1997CF.
+NOTE: There were 5 observations read from the data set SONAM.EC1998CF.
+NOTE: There were 5 observations read from the data set SONAM.EC1999CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2000CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2001CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2002CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2003CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2004CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2005CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2006CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2007CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2008CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2009CF.
+NOTE: There were 5 observations read from the data set SONAM.EC2010CF.
+NOTE: The data set SONAM.COMBINEDCF has 75 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+482
+483        /* added for the captured listing */
+484        proc means data=Sonam.combinedpr n min max;
+485          var ECAGE26 ICSWT26;
+486        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+487        proc means data=Sonam.combinedcf n min max;
+488          var YEAR99 AGYFM46;
+489        run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
