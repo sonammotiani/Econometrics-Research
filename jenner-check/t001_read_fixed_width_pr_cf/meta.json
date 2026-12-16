@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_read_fixed_width_pr_cf",
+  "source_file": "files/readingfile.sas",
+  "source_blob_sha": "9178569b7f4242e5ffca1ecad6029684f80731fc",
+  "source_commit": "297f179234a7f4fc9cd9a85db0044d86911df4df",
+  "notes": "Fixed-width readers (data steps, lines 79-525) for the 1996-2010 pr/cf files plus the two combining set steps, unchanged. Edits: the Z:/ filename/libname lines replaced by temp filerefs filled with mock fixed-width records and libname Sonam (work); two PROC MEANS added for the listing."
+}

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T08:52:29.123615Z",
+  "_captured_run_id": "r_829733bd5ba94f5ab0556ad1aade353e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set SONAM.COMBINEDPR has 75 observations and 14 variables.",
+    "NOTE: The data set SONAM.COMBINEDCF has 75 observations and 5 variables.",
+    "NOTE: The data set SONAM.EC1996PR has 5 observations and 14 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
